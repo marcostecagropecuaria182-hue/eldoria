@@ -20,8 +20,10 @@ try{const d=await auth(up?'signup':'token?grant_type=password',{email:f.m.value.
 document.body.appendChild(w)})}
 const login=new Promise(res=>{const go=async()=>{if(ses){try{if(Date.now()>ses.exp)keep(await auth('token?grant_type=refresh_token',{refresh_token:ses.rt}))}catch(e){if(e.status>=400&&e.status<500)ses=null}}
 if(!ses)await tela();if(entrou())res()};
-document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()});
-const db={doc(){return{async get(){const l=await(await rest('personagens?id=eq.eldoria&select=dados')).json();return{exists:!!l.length,data:()=>l[0].dados}},
+// so abre o login depois que o jogo carregou, para a digitacao nao travar
+const espera=()=>window.ready?go():setTimeout(espera,300);espera()});
+const db={doc(){return{async get(){const l=await(await rest('personagens?id=eq.eldoria&select=dados')).json();// computador novo: se veio personagem da nuvem, mostra a selecao em vez da criacao
+setTimeout(()=>{if(G.mode==='create'&&G.saves.length)UI.select()},300);return{exists:!!l.length,data:()=>l[0].dados}},
 async set(v){await rest('personagens?on_conflict=user_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:'eldoria',dados:v,atualizado_em:new Date().toISOString()})})}}}};
 window.claude={use:async n=>{await login;if(n==='user')return{id:async()=>ses.id,isOwner:async()=>false};if(n==='db')return db;return null}};
 })();
