@@ -56,3 +56,11 @@ const l=e.target.closest('[data-gl]');if(!l||l.dataset.gl==='me')return;const id
 if(G.S.cls==='curandeiro'){G.ally=G.ally===id?null:id;html='';SFX.click()}else abre(id)});
 for(const t of['pointerdown','mousedown','touchstart'])gm.addEventListener(t,e=>e.stopPropagation(),{passive:true});
 setInterval(()=>{painel();if(quem&&(!prs(quem)||G.panel||G.mode!=='play'))fecha()},400)}
+// convite de grupo ou de troca: notificacao no alto, com mais tempo para responder
+{document.head.insertAdjacentHTML('beforeend',`<style>.touch #ask,.touch.land #ask{top:8px;width:min(420px,94vw);padding:10px 14px;border:2px solid #ffd27a;box-shadow:0 0 18px rgba(255,200,90,.55),0 10px 30px #000}.touch #ask b{font-size:17px}.touch #ask p{font-size:14px}.touch #ask div{margin-top:8px}.touch #ask .btn{flex:1;min-height:46px;font-size:17px}.touch #ask .btn.y{background:#2f6a34;border-color:#8be08a;color:#fff}</style>`);
+const pergunta=ask;ask=function(t,p,yes,no,s){pergunta(t,p,yes,no,Math.max(s||0,60));
+// a caixa de conversa nao pode ficar por cima do convite
+const c=$('#digita');if(c&&c.style.display!=='none')c.querySelector('button[type=button]').click();
+if(G.touch){$('#asky').textContent='Aceitar';try{navigator.vibrate&&navigator.vibrate(220)}catch(e){}}};
+const tela=ptUI;ptUI=function(){tela.apply(this,arguments);if(G.touch&&G.ask)$('#askn').textContent='Recusar ('+Math.ceil(G.ask.t)+' s)'};
+const convida=ptInvite;ptInvite=function(id){const a=G.iv;convida(id);if(G.iv!==a)G.ivT=60;else{const d=prs(id);if(d&&G.pt&&d.pt===G.pt.id)toast('people',pnm(d)+' já está no seu grupo')}}}
