@@ -1,5 +1,5 @@
 'use strict';
-const por=(c,f)=>({guerreiro:'p_warrior',arqueiro:'p_elf',mago:'p_mage',assassino:'p_assassin',curandeiro:'p_healer'}[c]||'p_warrior')+(f?'F':'')+'.jpg';
+const por=(c,f)=>({guerreiro:'p_warrior',arqueiro:'p_elf',mago:'p_mage',assassino:'p_assassin',curandeiro:'p_healer',alado:'p_alado'}[c]||'p_warrior')+(f?'F':'')+'.jpg';
 const UI={dirty:0,bt:0,cur:{},tab:'tudo',
 show(id){for(const e of document.querySelectorAll('.scr'))e.hidden=e.id!==id;$('#hud').hidden=id!=='hud'},
 net(){const on=NET.room&&NET.con;for(const e of document.querySelectorAll('.online'))e.textContent=on?(G.online===1?'1 jogador online':G.online+' jogadores online'):'Modo solo';for(const e of document.querySelectorAll('.online'))e.classList.toggle('on',!!on)},
