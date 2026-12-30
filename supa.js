@@ -10,13 +10,16 @@ const r=await fetch(URL_+'/rest/v1/'+q,{...o,headers:{apikey:KEY,Authorization:'
 const msg=e=>({invalid_credentials:'E-mail ou senha errados.',email_not_confirmed:'Confirme seu e-mail antes de entrar.',user_already_exists:'Esse e-mail já tem conta. Use Entrar.',weak_password:'Senha fraca: use 6 caracteres ou mais.',over_email_send_rate_limit:'Muitos e-mails enviados. Espere uma hora e tente de novo.'})[e.code]||('Não deu certo: '+e.message);
 // se outra conta entrar neste computador, nao mistura os personagens
 function entrou(){const old=localStorage.getItem('eldoriaDono');localStorage.setItem('eldoriaDono',ses.id);if(old&&old!==ses.id){for(const k of['eldoria1','eldoriaAdm','eldoriaPt'])localStorage.removeItem(k);location.reload();return false}return true}
-function tela(){return new Promise(ok=>{const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#140f0a;color:#f1e3c2;font:16px sans-serif';
+function tela(){return new Promise(ok=>{
+// pausa o desenho do jogo atras do login (em PC fraco travava a digitacao)
+const raf=window.requestAnimationFrame.bind(window),fila=[];window.requestAnimationFrame=f=>fila.push(f);const volta=()=>{window.requestAnimationFrame=raf;for(const f of fila.splice(0))raf(f)};
+const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#140f0a;color:#f1e3c2;font:16px sans-serif';
 w.innerHTML='<form style="width:min(320px,90%);display:grid;gap:10px"><h2 style="margin:0;text-align:center">Eldoria Online</h2><input name="m" type="email" required placeholder="Seu e-mail" autocomplete="email"><input name="s" type="password" required minlength="6" placeholder="Senha (6 ou mais)" autocomplete="current-password"><button value="in">Entrar</button><button value="up">Criar conta</button><p role="status" style="margin:0;min-height:2.6em;text-align:center"></p></form>';
 for(const el of w.querySelectorAll('input,button'))el.style.cssText='padding:12px;border-radius:6px;border:1px solid #8a6a32;font:inherit;background:'+(el.tagName==='BUTTON'?'#5a421c':'#fff')+';color:'+(el.tagName==='BUTTON'?'#fff':'#111');
 for(const t of['keydown','keyup','keypress','mousedown','click','touchstart','pointerdown'])w.addEventListener(t,e=>e.stopPropagation());
 const p=w.querySelector('p');let busy=0;
 w.querySelector('form').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=1;const f=e.target,up=e.submitter&&e.submitter.value==='up';p.textContent='Aguarde…';
-try{const d=await auth(up?'signup':'token?grant_type=password',{email:f.m.value.trim(),password:f.s.value});if(d.access_token){keep(d);w.remove();ok()}else p.textContent='Conta criada. Abra o link no seu e-mail e depois clique em Entrar.'}catch(x){p.textContent=msg(x)}busy=0};
+try{const d=await auth(up?'signup':'token?grant_type=password',{email:f.m.value.trim(),password:f.s.value});if(d.access_token){keep(d);w.remove();volta();ok()}else p.textContent='Conta criada. Abra o link no seu e-mail e depois clique em Entrar.'}catch(x){p.textContent=msg(x)}busy=0};
 document.body.appendChild(w)})}
 const login=new Promise(res=>{const go=async()=>{if(ses){try{if(Date.now()>ses.exp)keep(await auth('token?grant_type=refresh_token',{refresh_token:ses.rt}))}catch(e){if(e.status>=400&&e.status<500)ses=null}}
 if(!ses)await tela();if(entrou())res()};
