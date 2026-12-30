@@ -48,5 +48,6 @@ const espera=()=>window.ready?go():setTimeout(espera,300);espera()});
 const db={doc(){return{async get(){const l=await(await rest('personagens?id=eq.eldoria&select=dados')).json();// computador novo: se veio personagem da nuvem, mostra a selecao em vez da criacao
 setTimeout(()=>{if(G.mode==='create'&&G.saves.length)UI.select()},300);return{exists:!!l.length,data:()=>l[0].dados}},
 async set(v){await rest('personagens?on_conflict=user_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:'eldoria',dados:v,atualizado_em:new Date().toISOString()})})}}}};
-window.claude={use:async n=>{await login;if(n==='user')return{id:async()=>ses.id,isOwner:async()=>false};if(n==='db')return db;return null}};
+let sala=null;
+window.claude={use:async n=>{await login;if(n==='user')return{id:async()=>ses.id,isOwner:async()=>false};if(n==='db')return db;if(n==='room'&&window.salaSupabase)return sala||(sala=window.salaSupabase(URL_,KEY));return null}};
 })();
