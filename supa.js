@@ -6,7 +6,7 @@ const URL_='https://lrslxzqoxxkknqmozirc.supabase.co',KEY='sb_publishable_W2P3Yv
 const volta_=new URLSearchParams(location.hash.slice(1));let rec=volta_.get('type')==='recovery'&&volta_.get('access_token')?{access_token:volta_.get('access_token'),refresh_token:volta_.get('refresh_token'),expires_in:+volta_.get('expires_in')||3600}:null;
 const linkRuim=!!volta_.get('error_code');if(rec||linkRuim)history.replaceState(null,'',location.pathname+location.search);
 let ses=null;try{ses=JSON.parse(localStorage.getItem(SK_))}catch(e){}
-const keep=d=>{ses={at:d.access_token,rt:d.refresh_token,id:d.user.id,exp:Date.now()+(d.expires_in-60)*1000};localStorage.setItem(SK_,JSON.stringify(ses))};
+const keep=d=>{ses={at:d.access_token,rt:d.refresh_token,id:d.user.id,email:d.user.email||(ses&&ses.email)||'',exp:Date.now()+(d.expires_in-60)*1000};localStorage.setItem(SK_,JSON.stringify(ses))};
 async function auth(path,body){const r=await fetch(URL_+'/auth/v1/'+path,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.msg||d.error_description||d.message||('Erro '+r.status));e.status=r.status;e.code=d.error_code;throw e}return d}
 async function rest(q,o={}){if(Date.now()>ses.exp)keep(await auth('token?grant_type=refresh_token',{refresh_token:ses.rt}));
 const r=await fetch(URL_+'/rest/v1/'+q,{...o,headers:{apikey:KEY,Authorization:'Bearer '+ses.at,'Content-Type':'application/json',...o.headers}});if(!r.ok)throw new Error('Erro '+r.status);return r}
@@ -49,5 +49,11 @@ const db={doc(){return{async get(){const l=await(await rest('personagens?id=eq.e
 setTimeout(()=>{if(G.mode==='create'&&G.saves.length)UI.select()},300);return{exists:!!l.length,data:()=>l[0].dados}},
 async set(v){await rest('personagens?on_conflict=user_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:'eldoria',dados:v,atualizado_em:new Date().toISOString()})})}}}};
 let sala=null;
+// trocar de conta: guarda na nuvem, apaga a sessao e volta para o login
+async function sair(b){if(!confirm('Sair da conta'+(ses.email?' '+ses.email:'')+'?'))return;b.disabled=true;b.textContent='Salvando…';
+try{if(G.S)save();if(NET.ok)await db.doc().set({v:1,json:JSON.stringify(G.saves)})}catch(e){b.disabled=false;b.textContent='Sair da conta';toast('gear','Não consegui salvar. Confira a internet e tente de novo');return}
+localStorage.removeItem(SK_);location.reload()}
+function botao(onde){if(!onde||onde.querySelector('.sairc'))return;const b=document.createElement('button');b.type='button';b.className='btn sairc';b.textContent='Sair da conta';b.style.marginTop='8px';b.onclick=e=>{e.stopPropagation();sair(b)};const t=onde.id!=='sel'&&!onde.classList.contains('side')&&onde.querySelector('h2');t?t.after(b):onde.append(b)}
+login.then(()=>{botao($('#sel .side.l'));const o=UI.render;UI.render=function(){const r=o.apply(this,arguments);if(G.panel==='ajuda')botao($('#menu .box'));return r}});
 window.claude={use:async n=>{await login;if(n==='user')return{id:async()=>ses.id,isOwner:async()=>false};if(n==='db')return db;if(n==='room'&&window.salaSupabase)return sala||(sala=window.salaSupabase(URL_,KEY));return null}};
 })();
