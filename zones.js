@@ -55,7 +55,7 @@ NPC.push(
 {z:3,id:'corvina',n:'Corvina',t:'Mercadora',m:'merchantF',p:'merchant',x:-12,z0:12,shop:'loja',say:'Não pergunte de onde vem a mercadoria.'},
 {z:3,id:'lume',n:'Irmã Lume',t:'Curandeira',m:'healerF',p:'',x:-15,z0:-9,shop:'cura',say:'Fique perto da luz. Só um instante.'});
 const Q=(id,z,n,g,lv,t,q,o,w,xp,au,rw,tx,fim)=>QUEST.push({id,z,n,g,lv,k:'kill',t,q,o,w,xp,au,rw,tx,fim});
-Q('dg1',0,'O Lorde da Cripta','selene',15,'ossudo',1,'Derrote o Lorde Ossudo na Cripta de Eldoria',[122,-94],4200,700,'amuleto','Alguém abriu a cripta atrás das ruínas. Entre lá e derrote o Lorde Ossudo. Você pode entrar 3 vezes por dia.','A cripta dorme outra vez. Obrigada.');
+Q('dg1',0,'O Lorde da Cripta','selene',15,'ossudo',1,'Derrote o Lorde Ossudo na Cripta de Kaeldrim',[122,-94],4200,700,'amuleto','Alguém abriu a cripta atrás das ruínas. Entre lá e derrote o Lorde Ossudo. Você pode entrar 3 vezes por dia.','A cripta dorme outra vez. Obrigada.');
 Q('d1',1,'Ferrões na Areia','zaira',30,'escorpiao',10,'Derrote Escorpiões das Dunas',[150,110],13000,2200,'botas','Os escorpiões cercaram a trilha das caravanas. Acabe com 10 deles.','A caravana de Yasmin chegou inteira. Obrigada!');
 Q('d2',1,'A Matilha Faminta','zaira',33,'chacal',12,'Derrote Chacais do Deserto',[-170,130],17000,2600,'luvas','Os chacais estão atacando quem busca água. Derrote 12.','Dá para ouvir o silêncio. Que noite boa.');
 Q('d3',1,'Ladrões de Caravana','yasmin',36,'bandido',12,'Derrote Bandidos das Dunas',[-230,-60],23000,3200,'arma','Roubaram a minha caravana inteira! O acampamento deles fica a oeste. Dê uma lição em 12 bandidos.','Recuperei quase tudo. Escolhi esta arma para você.');
@@ -123,7 +123,7 @@ const OUT={
   const X=120,Z=-385;put('castle',X,Z,0,1.0,{y:H(X,Z)-.1});const w=(x,z,a,c,h)=>obox(X+x,Z+z,a,c,0,h);w(-12,19,14,2,9);w(12,19,14,2,9);w(-19,0,2,38,9);w(19,0,2,38,9);w(0,-19,38,2,9);w(0,-9,15.4,11.4,16);for(const s of[-1,1])for(const z of[-362,-350,-338,-326]){put('brazier',X+s*13,z,0,1.3);circ(X+s*13,z,.6,1.6);E.fires.push([X+s*13,H(X+s*13,z)+1.6,z,1,0])}}}};
 // ===== dungeons =====
 const DG={
-cripta:{id:11,out:0,n:'Cripta de Eldoria',min:15,lv:'15 a 20',at:[122,-94],mobs:['aranha','esqueleto'],boss:'ossudo',seed:3,u:{uDi:[.62,.64,.70],uGr:[.2,.2,.22],uRk:[.4,.4,.46]},tint:[.92,.96,1.08],deco:['sarc','rubble','crystal'],mist:[.20,.26,.34],amb:[.20,.24,.34],fc:null},
+cripta:{id:11,out:0,n:'Cripta de Kaeldrim',min:15,lv:'15 a 20',at:[122,-94],mobs:['aranha','esqueleto'],boss:'ossudo',seed:3,u:{uDi:[.62,.64,.70],uGr:[.2,.2,.22],uRk:[.4,.4,.46]},tint:[.92,.96,1.08],deco:['sarc','rubble','crystal'],mist:[.20,.26,.34],amb:[.20,.24,.34],fc:null},
 tumba:{id:12,out:1,n:'Tumba do Faraó',min:35,lv:'35 a 43',at:[252,-172],mobs:['escaravelho','tumba','sacerdote'],boss:'farao',seed:8,u:{uDi:[1.35,1.08,.70],uGr:[.5,.4,.26],uRk:[1.0,.75,.48]},tint:[1.42,1.14,.76],deco:['sarc','obel','rubble'],mist:[.30,.21,.12],amb:[.36,.28,.18],fc:null},
 forja:{id:13,out:2,n:'Fornalha Infernal',min:55,lv:'55 a 63',at:[272,-160],mobs:['cao','fornalheiro','diabmago'],boss:'ignis',seed:14,u:{uDi:[.55,.45,.42],uGr:[.16,.13,.12],uRk:[.4,.32,.3],uEm:[7,1.6,.2]},tint:[.66,.54,.5],deco:['spike','vent','rubble'],mist:[.26,.09,.04],amb:[.30,.15,.11],fc:null,em:1},
 trono:{id:14,out:3,n:'Trono do Vazio',min:80,lv:'80 a 88',at:[270,-160],mobs:['algoz','alma'],boss:'nihara',seed:21,u:{uDi:[.52,.47,.66],uGr:[.14,.12,.2],uRk:[.36,.32,.5],uEm:[1.8,.5,5]},tint:[.62,.56,.82],deco:['sarc','crystal','tomb'],mist:[.12,.07,.24],amb:[.22,.18,.40],fc:[1.6,.7,3.9],fp:[1.1,.45,2.8],em:1}};
@@ -133,7 +133,7 @@ const dgOf=out=>Object.keys(DG).find(k=>DG[k].out===out);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const dgLeft=k=>{const e=G.S.dge;return DGE-(e&&e.d===today()?e[k]||0:0)};
 function dgUse(k){const S=G.S;if(!S.dge||S.dge.d!==today())S.dge={d:today()};S.dge[k]=(S.dge[k]||0)+1}
-const zName=id=>id===0?'Vale de Eldoria':OUT[id]?OUT[id].n:(DG[dgById(id)]||{}).n;
+const zName=id=>id===0?'Vale de Kaeldrim':OUT[id]?OUT[id].n:(DG[dgById(id)]||{}).n;
 const zMin=id=>id?OUT[id].min:1;
 // ===== helpers to fill a map =====
 let BIGS=[];
@@ -193,7 +193,7 @@ let bossSay=0;function bossNear(){for(const m of MOBS)if(m.D.boss&&!ZN.dg&&m.dea
 const mobHome=m=>hyp(P.x-m.hx,P.z-m.hz);
 // ===== choose the map =====
 function zoneConf(id){const fill=(a,b)=>{a.length=0;a.push(...b)};const set=(o,v)=>Object.assign(o,v);let c=CFG0;for(const k of['uGr','uFl','uDi','uRk','uGt','uBm'])ZU[k]=[1,1,1];ZU.uEm=[0,0,0];ZU.uLava=[0,0,0];ZU.bio=0;
-if(id===0){ZN={id:0,n:'Vale de Eldoria',home:[5,-9.5],town:'Vila de Eldoria'};for(const k of['ROADS','FLAT','FIELDS','RIV','SPAWN','REG'])fill({ROADS,FLAT,FIELDS,RIV,SPAWN,REG}[k],c[k]);set(VIL,c.VIL);set(LAKE,c.LAKE);set(SWAMP,c.SWAMP);set(POOL,c.POOL);return}
+if(id===0){ZN={id:0,n:'Vale de Kaeldrim',home:[5,-9.5],town:'Vila de Kaeldrim'};for(const k of['ROADS','FLAT','FIELDS','RIV','SPAWN','REG'])fill({ROADS,FLAT,FIELDS,RIV,SPAWN,REG}[k],c[k]);set(VIL,c.VIL);set(LAKE,c.LAKE);set(SWAMP,c.SWAMP);set(POOL,c.POOL);return}
 fill(FIELDS,[]);fill(RIV,[]);
 if(OUT[id]){const C=OUT[id];ZN={id,n:C.n,C,home:[5,-9.5],town:C.town,mul:C.mul,amb:C.amb,sky:C.sky,fogP:C.fogP,lamp:C.lamp,fc:C.fc,fp:C.fp,noGrass:!C.grass,rawH:C.raw};Object.assign(ZU,C.u);ZU.uBm=C.bm||[1.2,1.05,.8];ZU.bio=1;set(VIL,{x:0,z:0,rx:56,rz:56});set(LAKE,C.lake||FAR);set(SWAMP,C.swamp||FAR);set(POOL,C.pool||FAR);
 fill(FLAT,[[0,0,60,34,9.5],...C.reg.map((r,i)=>[r[1],r[2],r[3]*.62,36,i===5?22:10+i*1.2]),[C.dg[1],C.dg[2],18,24,12]]);if(id===3)FLAT.push([120,-385,30,16,22]);if(C.swamp)FLAT.find(f=>f[0]===C.swamp.x)[4]=8;fill(ROADS,outRoads(C));
