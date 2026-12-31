@@ -35,3 +35,7 @@ novo.forEach((p,j)=>{for(let i=0;i<3;i++)v.setInt16(j*28+i*2,Math.round((p[i]-pc
 // a ponta curva que sobrava abaixo da mao
 const I=h.w===2?new Uint16Array(buf,h.i,h.n):new Uint32Array(buf,h.i,h.n);for(let t=0;t<I.length;t+=3)if(rabo.has(I[t])||rabo.has(I[t+1])||rabo.has(I[t+2]))I[t+1]=I[t+2]=I[t]}
 carrega(H)}}
+
+// andando e correndo, o braco do cajado fica firme como parado (senao o cajado virava para baixo)
+{const giro=a=>[Math.sin(a/2),0,0,Math.cos(a/2)],fixo=[[8,giro(-.51)],[9,giro(-1.51)],[10,giro(-1.51)]];
+for(const k of['mage','healer','mageF','healerF'])for(const n of['walk','run']){const C=CLIPS[k]&&CLIPS[k][n];if(C)for(const q of C.q)for(const[b,v]of fixo)q.splice(b*4,4,...v)}}
