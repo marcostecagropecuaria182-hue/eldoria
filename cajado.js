@@ -26,7 +26,7 @@ const w=[-.03,-.08,1],nw=hyp(...w);for(let i=0;i<3;i++)w[i]/=nw;
 const x=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],sn=hyp(...x),cs=u[0]*w[0]+u[1]*w[1]+u[2]*w[2],e=x.map(q=>q/sn);
 const gira=a=>{const d=a[0]*e[0]+a[1]*e[1]+a[2]*e[2],c=[e[1]*a[2]-e[2]*a[1],e[2]*a[0]-e[0]*a[2],e[0]*a[1]-e[1]*a[0]];return[0,1,2].map(i=>a[i]*cs+c[i]*sn+e[i]*d*(1-cs))};
 const novo=[];for(let o=0;o<h.vl;o+=28)novo.push([0,1,2].map(i=>v.getInt16(o+i*2,true)*h.ps[i]+h.pc[i]));
-const rabo=new Set(),reto=/^healer/.test(k);if(reto&&!/_l$/.test(k))MAOS[k]=G;
+const rabo=new Set(),reto=/^(mage|healer)/.test(k);if(reto&&!/_l$/.test(k))MAOS[k]=G;
 for(const q of P){const r=[0,1,2].map(i=>q.p[i]-G[i]),t=r[0]*u[0]+r[1]*u[1]+r[2]*u[2];if(t<.03&&hyp(...r)>.10)rabo.add(q.o/28);if(reto){if(hyp(...r)>.07)rabo.add(q.o/28);continue}
 if(hyp(...r)<.075||t<.03)continue;
 const n=gira(r);novo[q.o/28]=[0,1,2].map(i=>G[i]+n[i]-w[i]*.18);
@@ -42,9 +42,9 @@ carrega(H);for(const k in H)if(MAOS[k]&&!MODELS["t_cetro_"+k])cetro(k,MAOS[k])}}
 {const giro=a=>[Math.sin(a/2),0,0,Math.cos(a/2)],fixo=[[8,giro(-.51)],[9,giro(-1.51)],[10,giro(-1.51)]];
 for(const k of['mage','healer','mageF','healerF'])for(const n of['walk','run']){const C=CLIPS[k]&&CLIPS[k][n];if(C)for(const q of C.q)for(const[b,v]of fixo)q.splice(b*4,4,...v)}}
 
-// cajado reto do curandeiro, preso na mao (osso 10): comprido, com aro dourado e cristal
-function cetro(k,G){const m=new Msh(),w=[-.03,-.08,1],n=hyp(...w),u=w.map(v=>v/n),em=(t,x=0,f=0)=>[G[0]+u[0]*t+x,G[1]+u[1]*t+f,G[2]+u[2]*t],o={bone:10},
-OURO=[.95,.72,.25],MAD=[.20,.11,.05],FOLHA=[.12,.38,.14],LUZ=[.45,1,.6];
+// cajado reto do mago e do curandeiro, preso na mao (osso 10): comprido, com aro dourado e cristal
+function cetro(k,G){const azul=/^mage/.test(k),m=new Msh(),w=[-.03,-.08,1],n=hyp(...w),u=w.map(v=>v/n),em=(t,x=0,f=0)=>[G[0]+u[0]*t+x,G[1]+u[1]*t+f,G[2]+u[2]*t],o={bone:10},
+OURO=[.95,.72,.25],MAD=[.20,.11,.05],FOLHA=azul?[.16,.09,.05]:[.12,.38,.14],LUZ=azul?[.25,.65,1]:[.45,1,.6];
 m.tube([em(-.74),em(-.3),em(.2),em(.62)],[.016,.021,.022,.020],9,13,MAD,o);
 for(const t of[-.73,-.12,.12,.58])m.tube([em(t-.022),em(t+.022)],.029,9,12,OURO,o);
 const C=.76,aro=[];for(let i=0;i<=28;i++){const a=i/28*TAU;aro.push(em(C+Math.cos(a)*.125,Math.sin(a)*.125))}m.tube(aro,.015,8,12,OURO,{bone:10,cap:0});
